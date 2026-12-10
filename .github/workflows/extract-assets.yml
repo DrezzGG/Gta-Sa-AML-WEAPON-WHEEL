@@ -1,4 +1,3 @@
-
 name: Extract Weapon Wheel Assets
 
 on:
@@ -36,5 +35,4 @@ jobs:
           else
             git commit -m "Extract weapon wheel assets"
             git push
-    
-fi
+          fi
