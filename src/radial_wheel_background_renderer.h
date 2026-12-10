@@ -1,81 +1,55 @@
 
 #pragma once
 
-#include "radial_weapon_controller.h"
+#include "radial_asset_registry.h"
+#include "radial_gl_quad.h"
 
-namespace RadialWheelInputBridge {
+namespace RadialWheelBackgroundRenderer {
 
-struct Rect {
-    float x = 0.0f;
-    float y = 0.0f;
-    float width = 0.0f;
-    float height = 0.0f;
+inline bool DrawTexture(
+    GLuint program,
+    const RadialAssetRegistry::Registry& registry,
+    RadialAssetRegistry::AssetId asset,
+    float centerX,
+    float centerY,
+    float width,
+    float height,
+    float opacity = 1.0f
+) {
+    const auto* texture = registry.Get(asset);
 
-    bool Contains(float px, float py) const {
-        return px >= x &&
-               py >= y &&
-               px <= x + width &&
-               py <= y + height;
-    }
-};
+    if (!program || !texture || !texture->IsValid())
+        return false;
 
-class InputBridge {
-public:
-    bool TouchDown(
-        float x,
-        float y,
-        const Rect& button,
-        RadialWeaponController::Controller& controller
-    ) {
-        if (!button.Contains(x, y))
-            return false;
+    RadialGLQuad::Draw(
+        program,
+        texture->id,
+        centerX - width * 0.5f,
+        centerY - height * 0.5f,
+        width,
+        height,
+        opacity
+    );
 
-        pressed = true;
-        controller.Open();
-        return true;
-    }
+    return true;
+}
 
-    int TouchMove(
-        float x,
-        float y,
-        float centerX,
-        float centerY,
-        const RadialWeaponSlots::WeaponWheel& wheel,
-        RadialWeaponController::Controller& controller
-    ) {
-        if (!pressed)
-            return -1;
+inline bool DrawWheel(
+    GLuint program,
+    const RadialAssetRegistry::Registry& registry,
+    float centerX,
+    float centerY,
+    float size
+) {
+    return DrawTexture(
+        program,
+        registry,
+        RadialAssetRegistry::AssetId::WheelPart,
+        centerX,
+        centerY,
+        size,
+        size
+    );
+}
 
-        return controller.UpdateTouch(
-            x, y, centerX, centerY, wheel
-        );
-    }
-
-    int TouchUp(
-        RadialWeaponController::Controller& controller
-    ) {
-        if (!pressed)
-            return -1;
-
-        int selected = controller.ConfirmSelection();
-
-        pressed = false;
-        controller.Close();
-
-        return selected;
-    }
-
-    bool IsPressed() const {
-        return pressed;
-    }
-
-    void Reset() {
-        pressed = false;
-    }
-
-private:
-    bool pressed = false;
-};
-
-} // namespace Radia
-lWheelInputBridge
+} // namespace RadialWheelBackgroundRenderer
