@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "radial_weapon_slots.h"
@@ -36,11 +35,7 @@ public:
             return -1;
 
         return selector.Update(
-            x,
-            y,
-            centerX,
-            centerY,
-            wheel
+            x, y, centerX, centerY, wheel
         );
     }
 
@@ -60,5 +55,4 @@ private:
     RadialWeaponSelection::Selector selector;
 };
 
-} // namespace RadialWe
-aponController
+} // namespace RadialWeaponController
