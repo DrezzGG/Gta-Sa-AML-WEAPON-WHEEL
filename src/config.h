@@ -26,3 +26,4 @@ struct DzzConfig
 };
 
 extern DzzConfig g_DzzConfig;
+void LoadDzzConfig(const char* path);
