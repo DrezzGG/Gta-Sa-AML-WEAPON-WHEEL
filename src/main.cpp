@@ -1,5 +1,4 @@
 #include <mod/amlmod.h>
-#include <mod/#include <mod/amlmod.h>
 #include <mod/logger.h>
 
 #include "config.h"
@@ -12,7 +11,7 @@ ON_MOD_LOAD()
 {
     logger->SetTag("DzzWheel");
 
-    char configPath[512];
+    char configPath[512] = {};
 
     std::snprintf(
         configPath,
@@ -23,15 +22,9 @@ ON_MOD_LOAD()
 
     LoadDzzConfig(configPath);
 
-    logger->Info("Dzz Weapon Wheel plugin loaded!");
-    logger->Info("Config path: %s", configPath);
+    logger->Info("Dzz Weapon Wheel loaded");
+    logger->Info("Config: %s", configPath);
+    logger->Info("Button enabled: %d", g_DzzConfig.button.enabled);
+    logger->Info("Wheel enabled: %d", g_DzzConfig.wheel.enabled);
     logger->Info("Wheel slots: %d", g_DzzConfig.wheel.slots);
-}.h>
-
-MYMOD(net.drezz.weaponwheel, Dzz Weapon Wheel, 0.1, DrezzGG)
-
-ON_MOD_LOAD()
-{
-    logger->SetTag("DzzWheel");
-    logger->Info("Dzz Weapon Wheel plugin loaded!");
 }
