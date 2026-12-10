@@ -1,8 +1,9 @@
-
 #pragma once
 
 #include "radial_png_decoder.h"
 #include "radial_gl_texture.h"
+
+#include <cstdint>
 
 namespace RadialPNGTexture {
 
@@ -28,5 +29,4 @@ inline RadialGLTexture::Texture LoadFromMemory(
     return texture;
 }
 
-} // namespace RadialP
-NGTexture
+} // namespace RadialPNGTexture
