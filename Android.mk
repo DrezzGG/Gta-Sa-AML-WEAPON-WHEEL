@@ -11,7 +11,9 @@ else
     $(error Unsupported ABI: $(TARGET_ARCH_ABI))
 endif
 
-LOCAL_SRC_FILES := src/main.cpp
+LOCAL_SRC_FILES := \
+    src/main.cpp \
+    src/config.cpp
 
 LOCAL_CPPFLAGS := -std=c++17
 LOCAL_CPP_FEATURES := exceptions rtti
