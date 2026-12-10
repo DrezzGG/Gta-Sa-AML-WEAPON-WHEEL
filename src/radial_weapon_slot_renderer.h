@@ -7,6 +7,16 @@
 
 namespace RadialWeaponSlotRenderer {
 
+#pragma once
+
+#include "radial_weapon_slots.h"
+#include "radial_weapon_slot_layout.h"
+#include "radial_gl_quad.h"
+
+#include <GLES2/gl2.h>
+
+namespace RadialWeaponSlotRenderer {
+
 inline void Draw(
     GLuint program,
     const RadialWeaponSlots::WeaponWheel& wheel,
@@ -17,15 +27,12 @@ inline void Draw(
     float radius,
     float iconSize
 ) {
-    if (!program || !iconTextures)
+    if (!program || !iconTextures || iconSize <= 0.0f)
         return;
 
-    const auto positions =
-        RadialWeaponSlotLayout::Calculate(
-            centerX,
-            centerY,
-            radius
-        );
+    const auto positions = RadialWeaponSlotLayout::Calculate(
+        centerX, centerY, radius
+    );
 
     const auto& slots = wheel.GetAll();
 
@@ -35,10 +42,8 @@ inline void Draw(
 
         const auto& slot = slots[i];
 
-        if (!slot.occupied)
-            continue;
-
-        if (slot.iconId >= iconTextureCount)
+        // Slot kosong tetap kosong.
+        if (!slot.occupied || slot.iconId >= iconTextureCount)
             continue;
 
         const GLuint texture = iconTextures[slot.iconId];
@@ -58,5 +63,4 @@ inline void Draw(
     }
 }
 
-} // namespace RadialWeap
-onSlotRenderer
+} // namespace RadialWeaponSlotRenderer
