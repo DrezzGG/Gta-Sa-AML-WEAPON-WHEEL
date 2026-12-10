@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "radial_weapon_slots.h"
@@ -21,12 +20,15 @@ public:
         float centerY,
         const RadialWeaponSlots::WeaponWheel& wheel
     ) {
-        float angle = std::atan2(
-            touchY - centerY,
-            touchX - centerX
-        ) * (180.0f / PI);
+        const float dx = touchX - centerX;
+        const float dy = touchY - centerY;
 
-        // Slot pertama dimulai dari arah atas.
+        if (dx == 0.0f && dy == 0.0f) {
+            selected = -1;
+            return selected;
+        }
+
+        float angle = std::atan2(dy, dx) * (180.0f / PI);
         float relative = angle + 90.0f;
 
         while (relative < 0.0f)
@@ -35,19 +37,11 @@ public:
         while (relative >= 360.0f)
             relative -= 360.0f;
 
-        int index = static_cast<int>(
-            std::floor(
-                (relative + SLOT_ANGLE * 0.5f)
-                / SLOT_ANGLE
-            )
+        const int index = static_cast<int>(
+            std::floor((relative + SLOT_ANGLE * 0.5f) / SLOT_ANGLE)
         ) % RadialWeaponSlots::SLOT_COUNT;
 
-        if (!wheel.Get(index).occupied) {
-            selected = -1;
-            return selected;
-        }
-
-        selected = index;
+        selected = wheel.Get(index).occupied ? index : -1;
         return selected;
     }
 
@@ -63,5 +57,4 @@ private:
     int selected;
 };
 
-} // namespace Radia
-lWeaponSelection
+} // namespace RadialWeaponSelection
