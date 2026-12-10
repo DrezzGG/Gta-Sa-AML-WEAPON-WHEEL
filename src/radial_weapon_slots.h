@@ -1,8 +1,6 @@
-
 #pragma once
 
 #include <array>
-#include <cstdint>
 
 namespace RadialWeaponSlots {
 
@@ -21,9 +19,8 @@ public:
     }
 
     void Clear() {
-        for (auto& slot : slots) {
+        for (auto& slot : slots)
             slot = Slot{};
-        }
     }
 
     bool Set(
@@ -58,5 +55,4 @@ private:
     std::array<Slot, SLOT_COUNT> slots{};
 };
 
-} // namespace R
-adialWeaponSlots
+} // namespace RadialWeaponSlots
