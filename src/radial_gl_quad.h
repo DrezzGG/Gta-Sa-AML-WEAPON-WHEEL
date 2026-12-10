@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <GLES2/gl2.h>
@@ -10,8 +9,6 @@ struct Vertex {
     GLfloat u, v;
 };
 
-// Posisi memakai koordinat Normalized Device Coordinates.
-// x/y = sudut kiri atas, width/height = ukuran quad.
 inline void Draw(
     GLuint program,
     GLuint texture,
@@ -24,16 +21,13 @@ inline void Draw(
     if (!program || !texture) return;
 
     const Vertex vertices[] = {
-        {x,          y,           0.0f, 0.0f},
-        {x + width,  y,           1.0f, 0.0f},
-        {x,          y + height,  0.0f, 1.0f},
-        {x + width,  y + height,  1.0f, 1.0f}
+        {x, y, 0.0f, 0.0f},
+        {x + width, y, 1.0f, 0.0f},
+        {x, y + height, 0.0f, 1.0f},
+        {x + width, y + height, 1.0f, 1.0f}
     };
 
-    const GLushort indices[] = {
-        0, 1, 2,
-        1, 3, 2
-    };
+    const GLushort indices[] = {0, 1, 2, 1, 3, 2};
 
     GLint position = glGetAttribLocation(program, "aPosition");
     GLint texCoord = glGetAttribLocation(program, "aTexCoord");
@@ -41,7 +35,6 @@ inline void Draw(
     if (position < 0 || texCoord < 0) return;
 
     glUseProgram(program);
-
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture);
 
@@ -64,13 +57,10 @@ inline void Draw(
         sizeof(Vertex), &vertices[0].u
     );
 
-    glDrawElements(
-        GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, indices
-    );
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, indices);
 
     glDisableVertexAttribArray(position);
     glDisableVertexAttribArray(texCoord);
 }
 
-} // nam
-espace RadialGLQuad
+} // namespace RadialGLQuad
