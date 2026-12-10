@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <array>
@@ -37,5 +36,4 @@ inline std::array<Position, SLOT_COUNT> Calculate(
     return positions;
 }
 
-} // namespace RadialWeapo
-nSlotLayout
+} // namespace RadialWeaponSlotLayout
